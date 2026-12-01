@@ -1,0 +1,60 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "khazaf-tools/trust-line",
+	"version": "1.1.0",
+	"title": "Business Details",
+	"category": "widgets",
+	"icon": "shield",
+	"description": "Your commercial registration and VAT numbers on one line, with an optional link where shoppers can check them.",
+	"keywords": [ "commercial registration", "vat", "tax", "verified", "business" ],
+	"textdomain": "khazaf-tools",
+	"attributes": {
+		"crLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"crNumber": {
+			"type": "string",
+			"default": ""
+		},
+		"vatLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"vatNumber": {
+			"type": "string",
+			"default": ""
+		},
+		"verifyUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"verifyLabel": {
+			"type": "string",
+			"default": ""
+		},
+		"openInNewTab": {
+			"type": "boolean",
+			"default": false
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "khazaf-tools-common", "file:./style.css" ],
+	"render": "file:./render.php"
+}

@@ -1,0 +1,40 @@
+/**
+ * Business Details: small quiet text; the numbers stay left-to-right.
+ */
+.wp-block-khazaf-tools-trust-line {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 22px;
+	margin-block: 0;
+	font-size: var(--khazaf-tools-x-small);
+	line-height: 1.6;
+	color: var(--khazaf-tools-muted);
+}
+
+.wp-block-khazaf-tools-trust-line.has-text-color {
+	color: inherit;
+}
+
+.wp-block-khazaf-tools-trust-line__number {
+	font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* The verification link reads as a small tag, and stays underlined as a link. */
+.wp-block-khazaf-tools-trust-line__verify {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-block-size: 26px;
+	padding-inline: 9px;
+	border-radius: 3px;
+	background: var(--khazaf-tools-soft);
+	color: inherit;
+	font-weight: 700;
+	text-underline-offset: 3px;
+}
+
+.wp-block-khazaf-tools-trust-line__verify .khazaf-tools-icon {
+	inline-size: 1.25em;
+	block-size: 1.25em;
+}

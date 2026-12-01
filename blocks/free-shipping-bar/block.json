@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "khazaf-tools/free-shipping-bar",
+	"version": "1.1.0",
+	"title": "Free Shipping Progress",
+	"category": "woocommerce",
+	"icon": "car",
+	"description": "Shows shoppers how much more they need for free shipping. The minimum comes from the Free shipping method in your WooCommerce shipping settings, and the bar updates as the cart changes.",
+	"keywords": [ "shipping", "cart", "progress", "threshold" ],
+	"textdomain": "khazaf-tools",
+	"attributes": {
+		"showWhenEmpty": {
+			"type": "boolean",
+			"default": true
+		},
+		"showWhenReached": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "khazaf-tools-common", "file:./style.css" ],
+	"viewScript": "file:./view.js",
+	"render": "file:./render.php"
+}

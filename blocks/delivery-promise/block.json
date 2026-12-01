@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "khazaf-tools/delivery-promise",
+	"version": "1.1.0",
+	"title": "Delivery Promise",
+	"category": "widgets",
+	"icon": "clock",
+	"description": "One or two lines you write about delivery times or pickup. They show as you write them, and by default hide on products that are out of stock or on backorder.",
+	"keywords": [ "delivery", "shipping", "pickup", "eta" ],
+	"textdomain": "khazaf-tools",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"details": {
+			"type": "string",
+			"default": ""
+		},
+		"icon": {
+			"type": "string",
+			"enum": [ "truck", "clock", "store", "none" ],
+			"default": "truck"
+		},
+		"hideWhenUnavailable": {
+			"type": "boolean",
+			"default": true
+		}
+	},
+	"supports": {
+		"html": false,
+		"color": {
+			"text": true,
+			"background": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": [ "khazaf-tools-common", "file:./style.css" ],
+	"render": "file:./render.php"
+}

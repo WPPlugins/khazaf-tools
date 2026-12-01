@@ -1,0 +1,145 @@
+/**
+ * Sticky Add to Cart: a bar fixed to the bottom of phone screens, above the
+ * home indicator, that slides in while the main Add to cart button is out of
+ * view. Space is kept at the end of the page so it never covers the footer.
+ *
+ * Where it sits. The bar rests on the bottom edge unless something else is
+ * already fixed there. A theme says so in one of two custom properties:
+ *
+ *   --site-bottom-bar-height    a neutral name any theme can set for the
+ *                               height of its own bottom bar (Khazaf Store
+ *                               sets it for its mobile tab bar);
+ *   --khazaf-tools-sticky-offset this block's own name, which wins when set.
+ *
+ * Both include the home indicator, so the bar adds no safe-area padding of
+ * its own when it sits above another bar.
+ */
+.wp-block-khazaf-tools-sticky-add-to-cart {
+	--khazaf-tools-sticky-lift: var(--khazaf-tools-sticky-offset, var(--site-bottom-bar-height, 0px));
+
+	position: fixed;
+	inset-inline: 0;
+	inset-block-end: var(--khazaf-tools-sticky-lift);
+	z-index: 90;
+	padding: 12px 16px calc(12px + max(0px, env(safe-area-inset-bottom, 0px) - var(--khazaf-tools-sticky-lift)));
+	border-block-start: 1px solid var(--khazaf-tools-line);
+	background: var(--khazaf-tools-surface);
+	box-shadow: 0 -8px 24px color-mix(in srgb, CanvasText 8%, transparent);
+	transform: translateY(100%);
+	visibility: hidden;
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart[hidden] {
+	display: none;
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart.is-visible {
+	transform: none;
+	visibility: visible;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-khazaf-tools-sticky-add-to-cart {
+		transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), visibility 0.25s;
+	}
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart__inner {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	max-inline-size: var(--wp--style--global--wide-size, 1360px);
+	margin-inline: auto;
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart__summary {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	flex: 1 1 0;
+	min-inline-size: 0;
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart__name {
+	overflow: hidden;
+	font-size: var(--khazaf-tools-x-small);
+	line-height: 1.5;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+	color: var(--khazaf-tools-muted);
+}
+
+/* The price may take two lines (a range, or a price before and after a
+   discount, with wide text spacing), but one amount never breaks in two. */
+.wp-block-khazaf-tools-sticky-add-to-cart__price {
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart__price .woocommerce-Price-amount {
+	white-space: nowrap;
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart__price del {
+	font-size: 0.8em;
+	font-weight: 400;
+	color: var(--khazaf-tools-muted);
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart__price ins {
+	text-decoration: none;
+}
+
+.wp-block-khazaf-tools-sticky-add-to-cart__button {
+	flex: 0 1 auto;
+	max-inline-size: 60%;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-block-size: 48px;
+	text-align: center;
+	text-decoration: none;
+}
+
+/* Phones and small tablets only, unless the block asks for every screen. */
+@media (min-width: 782px) {
+	.wp-block-khazaf-tools-sticky-add-to-cart:not(.is-always-shown) {
+		display: none;
+	}
+}
+
+/* Room at the end of the page for the bar, and for whatever it sits on. */
+@media (max-width: 781px) {
+	body:has(.wp-block-khazaf-tools-sticky-add-to-cart:not([hidden], .is-editor-preview)) {
+		padding-block-end: calc(var(--khazaf-tools-sticky-height, 80px) + var(--khazaf-tools-sticky-offset, var(--site-bottom-bar-height, 0px)));
+	}
+}
+
+body:has(.wp-block-khazaf-tools-sticky-add-to-cart.is-always-shown:not([hidden], .is-editor-preview)) {
+	padding-block-end: calc(var(--khazaf-tools-sticky-height, 80px) + var(--khazaf-tools-sticky-offset, var(--site-bottom-bar-height, 0px)));
+}
+
+/* While the bar is showing, the browser keeps a focused field or link above
+   it when it scrolls to it (WCAG 2.2, Focus Not Obscured). */
+@media (max-width: 781px) {
+	:root:has(.wp-block-khazaf-tools-sticky-add-to-cart.is-visible) {
+		scroll-padding-block-end: calc(var(--khazaf-tools-sticky-height, 80px) + var(--khazaf-tools-sticky-offset, var(--site-bottom-bar-height, 0px)));
+	}
+}
+
+:root:has(.wp-block-khazaf-tools-sticky-add-to-cart.is-always-shown.is-visible) {
+	scroll-padding-block-end: calc(var(--khazaf-tools-sticky-height, 80px) + var(--khazaf-tools-sticky-offset, var(--site-bottom-bar-height, 0px)));
+}
+
+/* In the editor the block is an explanation in the flow of the template. */
+.wp-block-khazaf-tools-sticky-add-to-cart.is-editor-preview {
+	position: static;
+	display: block;
+	padding: 0;
+	border: 0;
+	background: none;
+	box-shadow: none;
+	transform: none;
+	visibility: visible;
+}

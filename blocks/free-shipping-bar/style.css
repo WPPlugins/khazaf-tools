@@ -1,0 +1,83 @@
+/**
+ * Free Shipping Progress.
+ * A line of text above a thin track; the fill and the diamond use the accent.
+ */
+.wp-block-khazaf-tools-free-shipping-bar {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	font-size: var(--khazaf-tools-small);
+	line-height: 1.6;
+}
+
+.wp-block-khazaf-tools-free-shipping-bar[hidden],
+.wp-block-khazaf-tools-free-shipping-bar__track[hidden] {
+	display: none;
+}
+
+.wp-block-khazaf-tools-free-shipping-bar__message {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+
+.wp-block-khazaf-tools-free-shipping-bar__message .khazaf-tools-icon {
+	inline-size: 1.35em;
+	block-size: 1.35em;
+}
+
+.wp-block-khazaf-tools-free-shipping-bar__text .woocommerce-Price-amount {
+	font-weight: 700;
+	white-space: nowrap;
+}
+
+.wp-block-khazaf-tools-free-shipping-bar__track {
+	position: relative;
+	block-size: 4px;
+	margin-block: 3px;
+	border-radius: 2px;
+	background: var(--khazaf-tools-line);
+}
+
+.wp-block-khazaf-tools-free-shipping-bar__fill {
+	position: absolute;
+	inset-block: 0;
+	inset-inline-start: 0;
+	max-inline-size: 100%;
+	border-radius: 2px;
+	background: var(--khazaf-tools-accent);
+}
+
+.wp-block-khazaf-tools-free-shipping-bar__mark {
+	position: absolute;
+	inset-block-start: 50%;
+	inline-size: 10px;
+	block-size: 10px;
+	margin-block-start: -5px;
+	margin-inline-start: -5px;
+	border-radius: 1px;
+	background: var(--khazaf-tools-accent);
+	box-shadow: 0 0 0 3px var(--khazaf-tools-surface);
+	transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wp-block-khazaf-tools-free-shipping-bar__fill,
+	.wp-block-khazaf-tools-free-shipping-bar__mark {
+		transition: inline-size 0.3s ease, inset-inline-start 0.3s ease;
+	}
+}
+
+/* High-contrast modes drop backgrounds; keep the track and fill visible. */
+@media (forced-colors: active) {
+	.wp-block-khazaf-tools-free-shipping-bar__track {
+		outline: 1px solid CanvasText;
+	}
+
+	.wp-block-khazaf-tools-free-shipping-bar__fill,
+	.wp-block-khazaf-tools-free-shipping-bar__mark {
+		forced-color-adjust: none;
+		background: Highlight;
+	}
+}
